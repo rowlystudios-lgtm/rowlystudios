@@ -1474,5 +1474,20 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
+<script>
+// Keeps a link tag (?from=…) and the site that sent this visitor for this browser tab only,
+// so the join form can say where an application came from. No cookies, no tracking service.
+(function(){
+  try {
+    var q = new URLSearchParams(location.search).get('from');
+    if (q && /^[a-z0-9][a-z0-9-]{0,39}$/i.test(q)) sessionStorage.setItem('rs_from', q.toLowerCase());
+    if (!sessionStorage.getItem('rs_ref_host') && document.referrer) {
+      var bare = function(h){ return String(h || '').toLowerCase().replace(/^www\./, ''); };
+      var h = bare(new URL(document.referrer).hostname);
+      if (h && h !== bare(location.hostname)) sessionStorage.setItem('rs_ref_host', h);
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -285,8 +285,9 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
             <label class="fl">Department <span class="req">*</span></label>
             <select class="fs" id="t_department" required>
               <option value="">Select department</option>
-              <option>Camera</option><option>Sound</option><option>Lighting</option>
-              <option>Production</option><option>Post</option><option>Art Direction</option>
+              <option>Camera / Photography</option><option>Video / Motion</option><option>Styling</option>
+              <option>Hair &amp; Makeup</option><option>Art Direction</option><option>Production Management</option>
+              <option>Lighting / Grip</option><option>Post Production</option><option>Sound</option>
               <option>Other</option>
             </select>
           </div>
@@ -295,6 +296,17 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
         <div class="fr">
           <div class="fg"><label class="fl">Instagram Handle</label><input class="fi2" id="t_instagram" placeholder="@yourhandle"></div>
           <div class="fg"><label class="fl">Showreel / Portfolio URL <span class="req">*</span></label><input class="fi2" id="t_website" type="url" placeholder="https://" required></div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label class="fl">How did you hear about us? <span class="req">*</span></label>
+            <select class="fs" id="t_heard" required>
+              <option value="">Select one</option>
+              <option>Instagram</option><option>A friend or colleague</option><option>Google search</option>
+              <option>The Rowly Studios website</option><option>A job board or listing</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Who or where?</label><input class="fi2" id="t_heard_detail" maxlength="120" placeholder="A name, an account or a site (optional)"></div>
         </div>
         <div class="fg">
           <label class="fl">Tell us about yourself <span class="req">*</span></label>
@@ -359,15 +371,15 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
 
         <div class="loading" id="talentLoading">Submitting your application…</div>
         <button type="submit" class="submit-btn" id="talentSubmit" disabled>Submit Application</button>
-        <p class="submit-note">You'll receive a confirmation email immediately. We respond within 5 business days.</p>
+        <p class="submit-note">You'll get a short confirmation by email. We respond within 5 business days.</p>
       </form>
 
       <!-- SUCCESS -->
       <div class="success" id="talentSuccess">
         <div class="success-tick">✓</div>
         <h2 class="success-h">Application received.</h2>
-        <p class="success-p">We review all applications personally and will be in touch within 5 business days. Check your email for a confirmation.</p>
-        <div class="success-email">A confirmation email has been sent to <strong id="talentEmailEcho">your address</strong>. Please check your inbox (and spam folder) for next steps.</div>
+        <p class="success-p">We review all applications personally and will be in touch within 5 business days.</p>
+        <div class="success-email">A short confirmation is on its way to <strong id="talentEmailEcho">your address</strong>. If it is not there in a few minutes, check your spam folder. Either way, we have your application.</div>
       </div>
     </div>
   </div>
@@ -404,6 +416,17 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
             </select>
           </div>
           <div class="fg"><label class="fl">Website</label><input class="fi2" id="c_website" type="url" placeholder="https://"></div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label class="fl">How did you hear about us? <span class="req">*</span></label>
+            <select class="fs" id="c_heard" required>
+              <option value="">Select one</option>
+              <option>Instagram</option><option>A friend or colleague</option><option>Google search</option>
+              <option>The Rowly Studios website</option><option>A job board or listing</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Who or where?</label><input class="fi2" id="c_heard_detail" maxlength="120" placeholder="A name, an account or a site (optional)"></div>
         </div>
         <div class="fg">
           <label class="fl">Tell us about your upcoming projects <span class="req">*</span></label>
@@ -455,7 +478,7 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
 
         <div class="loading" id="clientLoading">Submitting your registration…</div>
         <button type="submit" class="submit-btn" id="clientSubmit" disabled>Register as a Client</button>
-        <p class="submit-note">You'll receive a confirmation email immediately. We respond within 2 business days.</p>
+        <p class="submit-note">You'll get a short confirmation by email. We respond within 2 business days.</p>
       </form>
 
       <!-- SUCCESS -->
@@ -463,7 +486,7 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
         <div class="success-tick">✓</div>
         <h2 class="success-h">Thank you for registering.</h2>
         <p class="success-p">Our team will review your details and reach out within 2 business days to get you set up.</p>
-        <div class="success-email">A confirmation email has been sent to <strong id="clientEmailEcho">your address</strong>. Please check your inbox (and spam folder) for next steps.</div>
+        <div class="success-email">A short confirmation is on its way to <strong id="clientEmailEcho">your address</strong>. If it is not there in a few minutes, check your spam folder. Either way, we have your details.</div>
       </div>
     </div>
   </div>
@@ -555,6 +578,22 @@ footer{background:var(--navy-deep);padding:2.8rem 5%;display:flex;justify-conten
 <script>
 const ENDPOINT = 'https://vmsgainaazabertluxbo.supabase.co/functions/v1/set-user-password?action=submit-application';
 
+// Where this visitor came from. A tag on the link (?from=jonny, ?from=instagram-bio) and the
+// site that sent them are kept for this browser tab only (sessionStorage) and sent with the
+// form. No cookies and no tracking service.
+(function(){
+  try {
+    var q = new URLSearchParams(location.search).get('from');
+    if (q && /^[a-z0-9][a-z0-9-]{0,39}$/i.test(q)) sessionStorage.setItem('rs_from', q.toLowerCase());
+    if (!sessionStorage.getItem('rs_ref_host') && document.referrer) {
+      var bare = function(h){ return String(h || '').toLowerCase().replace(/^www\./, ''); };
+      var h = bare(new URL(document.referrer).hostname);
+      if (h && h !== bare(location.hostname)) sessionStorage.setItem('rs_ref_host', h);
+    }
+  } catch (e) {}
+})();
+function rsKept(key){ try { return sessionStorage.getItem(key) || null; } catch (e) { return null; } }
+
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
   document.getElementById('mobileMenu').classList.toggle('open');
@@ -579,7 +618,7 @@ function toggleAgreement(id, btn){
 }
 
 // ── TALENT VALIDATION ──
-const talentRequired = ['t_first','t_last','t_email','t_phone','t_department','t_role','t_website','t_message'];
+const talentRequired = ['t_first','t_last','t_email','t_phone','t_department','t_role','t_website','t_heard','t_message'];
 talentRequired.forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener('input', validateTalent);
@@ -593,7 +632,7 @@ function validateTalent(){
 }
 
 // ── CLIENT VALIDATION ──
-const clientRequired = ['c_first','c_last','c_company','c_email','c_phone','c_industry','c_message'];
+const clientRequired = ['c_first','c_last','c_company','c_email','c_phone','c_industry','c_heard','c_message'];
 clientRequired.forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener('input', validateClient);
@@ -629,6 +668,10 @@ document.getElementById('talentForm').addEventListener('submit', async e => {
     instagram: document.getElementById('t_instagram').value.trim(),
     website: document.getElementById('t_website').value.trim(),
     message: document.getElementById('t_message').value.trim(),
+    heard_from: document.getElementById('t_heard').value,
+    heard_detail: document.getElementById('t_heard_detail').value.trim(),
+    ref_code: rsKept('rs_from'),
+    referrer_host: rsKept('rs_ref_host'),
     terms_agreed: true,
     terms_agreed_at: new Date().toISOString(),
     type: 'talent',
@@ -685,6 +728,10 @@ document.getElementById('clientForm').addEventListener('submit', async e => {
     industry: document.getElementById('c_industry').value,
     website: document.getElementById('c_website').value.trim(),
     message: document.getElementById('c_message').value.trim(),
+    heard_from: document.getElementById('c_heard').value,
+    heard_detail: document.getElementById('c_heard_detail').value.trim(),
+    ref_code: rsKept('rs_from'),
+    referrer_host: rsKept('rs_ref_host'),
     terms_agreed: true,
     terms_agreed_at: new Date().toISOString(),
     type: 'client',
