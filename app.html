@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1B33">
+<title>Rowly Studios — the app</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://use.typekit.net/zkw4lrb.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Round iOS-3 §2 — the app's front door on the web. Not linked from any page, not in a
+  sitemap, noindex. Same words and order as the app's sign-in screen and Round 1 §4.1.
+-->
+<style>
+  :root { --navy: #0F1B33; --navy-2: #16243F; --gold: #C9A84C; --ink: #13203A; --muted: #9AA6BA; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--navy); color: #E8EEF7; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    font-family: 'DM Sans', 'brandon-grotesque', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(28px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  main { width: 100%; max-width: 400px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .intro { width: 220px; height: 220px; border-radius: 0; overflow: hidden; position: relative; background: var(--navy); }
+  .intro video, .intro img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .intro img { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .intro video { display: none; }
+    .intro img { display: block; }
+  }
+  h1 {
+    margin: 10px 0 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500;
+    font-size: 30px; line-height: 1; color: #fff; text-align: center;
+  }
+  .rule { width: 44px; height: 3px; background: var(--gold); margin: 14px 0 0; }
+  .tagline { margin: 14px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); text-align: center; }
+  .doors { width: 100%; margin-top: 28px; display: grid; gap: 12px; }
+  .door {
+    display: block; text-decoration: none; background: #fff; color: var(--ink);
+    border: 1px solid #E3E6EC; border-radius: 14px; padding: 16px 20px;
+  }
+  .door:hover, .door:focus-visible { border-color: var(--gold); outline: none; }
+  .door strong { display: block; font-size: 17px; font-weight: 700; }
+  .door span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: #3B4356; }
+  .signin {
+    display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; margin-top: 14px;
+    border-radius: 12px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .signin:hover, .signin:focus-visible { background: rgba(201,168,76,0.1); outline: none; }
+  .members { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .stores { margin: 22px 0 0; font-size: 13px; color: #E8EEF7; text-align: center; }
+  footer { width: 100%; max-width: 400px; margin-top: 28px; text-align: center; font-size: 12px; color: #7A8396; }
+  footer a { color: var(--muted); }
+  footer p { margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <video id="intro" autoplay muted playsinline preload="auto" poster="rs-intro-poster.jpg" aria-hidden="true" disablepictureinpicture>
+      <source src="rs-intro.mp4" type="video/mp4">
+    </video>
+    <img src="rs-splash.jpg" alt="" aria-hidden="true">
+  </div>
+  <h1>Rowly Studios</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="tagline">Approved crew for production, post, and beauty &amp; style.</p>
+
+  <nav class="doors" aria-label="Join">
+    <a class="door" data-app="/join/talent" href="https://app.rowlystudios.com/join/talent">
+      <strong>Find work</strong>
+      <span>Join the crew list. Get booked and paid through the app.</span>
+    </a>
+    <a class="door" data-app="/join/client" href="https://app.rowlystudios.com/join/client">
+      <strong>Hire</strong>
+      <span>Book approved crew, or have Rowly Studios produce the whole shoot.</span>
+    </a>
+  </nav>
+  <a class="signin" data-app="/login" href="https://app.rowlystudios.com/login">Sign in</a>
+  <p class="members">Members only. Rowly Studios approves every new member.</p>
+  <p class="stores">On the App Store and Google Play soon.</p>
+</main>
+<footer>
+  <a href="join.html?as=talent#talent-agree-body">Talent Agreement</a> ·
+  <a href="join.html?as=client#client-agree-body">Client Terms</a>
+  <p>© 2026 Rowly Studios Inc. · Los Angeles</p>
+</footer>
+<script>
+  // Pass ?ref= and ?from= through to the app (Round 1 §4.1, ADDENDUM 5–6).
+  (function () {
+    var here = new URLSearchParams(location.search), pass = new URLSearchParams();
+    ['ref', 'from'].forEach(function (k) {
+      var v = here.get(k);
+      if (v && /^[A-Za-z0-9_-]{1,64}$/.test(v)) pass.set(k, v);
+    });
+    var q = pass.toString();
+    if (q) document.querySelectorAll('[data-app]').forEach(function (a) {
+      a.href = 'https://app.rowlystudios.com' + a.getAttribute('data-app') + '?' + q;
+    });
+    // Hold on the last frame; reduced motion never plays.
+    var v = document.getElementById('intro');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  })();
+</script>
+</body>
+</html>
