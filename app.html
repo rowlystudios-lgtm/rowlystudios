@@ -14,7 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   Round iOS-3 §2 — the app's front door on the web. Not linked from any page, not in a
-  sitemap, noindex. Same words and order as the app's sign-in screen and Round 1 §4.1.
+  sitemap, noindex. Round M §5 — the same words and order as the app's door: a hand copy of
+  src/lib/the-heart.ts in the app repo (rowlystudios-lgtm/rowly-studios-app). Change one, change both.
 -->
 <style>
   :root { --navy: #0F1B33; --navy-2: #16243F; --gold: #C9A84C; --ink: #13203A; --muted: #9AA6BA; }
@@ -53,6 +54,7 @@
     border-radius: 12px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 600; font-size: 15px;
   }
   .signin:hover, .signin:focus-visible { background: rgba(201,168,76,0.1); outline: none; }
+  .fields { margin: 8px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--muted); text-align: center; }
   .members { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
   .stores { margin: 22px 0 0; font-size: 13px; color: #E8EEF7; text-align: center; }
   footer { width: 100%; max-width: 400px; margin-top: 28px; text-align: center; font-size: 12px; color: #7A8396; }
@@ -70,20 +72,21 @@
   </div>
   <h1>Rowly Studios</h1>
   <div class="rule" aria-hidden="true"></div>
-  <p class="tagline">Approved crew for production, post, and beauty &amp; style.</p>
+  <p class="tagline">A members-only family of the people who make the work.</p>
+  <p class="fields">Production · Post · Beauty &amp; style</p>
 
-  <nav class="doors" aria-label="Join">
+  <nav class="doors" aria-label="Apply">
     <a class="door" data-app="/join/talent" href="https://app.rowlystudios.com/join/talent">
-      <strong>Find work</strong>
-      <span>Join the crew list. Get booked and paid through the app.</span>
+      <strong>Apply as crew</strong>
+      <span>For the people who make the work. Approved members are offered jobs and paid through the app.</span>
     </a>
     <a class="door" data-app="/join/client" href="https://app.rowlystudios.com/join/client">
-      <strong>Hire</strong>
-      <span>Book approved crew, or have Rowly Studios produce the whole shoot.</span>
+      <strong>Apply to hire</strong>
+      <span>For brands, agencies and producers. Hire from the membership, or have Rowly Studios produce the whole shoot.</span>
     </a>
   </nav>
-  <a class="signin" data-app="/login" href="https://app.rowlystudios.com/login">Sign in</a>
-  <p class="members">Members only. Rowly Studios approves every new member.</p>
+  <a class="signin" data-app="/login" href="https://app.rowlystudios.com/login">Member sign in</a>
+  <p class="members">Members only. Rowly reads every application.</p>
   <p class="stores">On the App Store and Google Play soon.</p>
 </main>
 <footer>
